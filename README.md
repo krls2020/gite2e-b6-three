@@ -1,3 +1,4 @@
-# Bakery with an API
+# Bakery
 
-`api/` serves the menu, `web/` shows it. The web reads the API at `API_URL`.
+`web/` is the shop, `api/` holds the menu, `orders/` counts the orders.
+The web reads `API_URL` and `ORDERS_URL`.
