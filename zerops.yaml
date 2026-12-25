@@ -1,0 +1,112 @@
+zerops:
+  - setup: webpool
+    build:
+      base: ubuntu/nodejs@24
+    run:
+      base: ubuntu/nodejs@24
+      ports:
+        - port: 4001
+          httpSupport: true
+        - port: 4002
+          httpSupport: true
+        - port: 4003
+          httpSupport: true
+        - port: 4004
+          httpSupport: true
+        - port: 4005
+          httpSupport: true
+        - port: 4006
+          httpSupport: true
+        - port: 4007
+          httpSupport: true
+        - port: 4008
+          httpSupport: true
+        - port: 4009
+          httpSupport: true
+        - port: 4010
+          httpSupport: true
+      start: zcp-devsup run
+  - setup: web
+    build:
+      base: ubuntu/nodejs@24
+      buildCommands:
+        - 'mkdir -p .zcp/stage-placeholder && printf ''%s\n'' ''<!doctype html><meta charset="utf-8"><title>Not built yet</title><p>This stage shows a placeholder. Its setup "web" does not build the part yet: write its build there and deploy again.</p>'' > .zcp/stage-placeholder/index.html'
+      deployFiles: .zcp/stage-placeholder/~
+      cache: true # Keep: without it Zerops deletes the build container after each build, which can cut off the whole project for seconds.
+    run:
+      base: ubuntu/nodejs@24
+      start: zsc noop --silent
+  - setup: apipool
+    build:
+      base: ubuntu/nodejs@24
+    run:
+      base: ubuntu/nodejs@24
+      ports:
+        - port: 4001
+          httpSupport: true
+        - port: 4002
+          httpSupport: true
+        - port: 4003
+          httpSupport: true
+        - port: 4004
+          httpSupport: true
+        - port: 4005
+          httpSupport: true
+        - port: 4006
+          httpSupport: true
+        - port: 4007
+          httpSupport: true
+        - port: 4008
+          httpSupport: true
+        - port: 4009
+          httpSupport: true
+        - port: 4010
+          httpSupport: true
+      start: zcp-devsup run
+  - setup: api
+    build:
+      base: ubuntu/nodejs@24
+      buildCommands:
+        - 'mkdir -p .zcp/stage-placeholder && printf ''%s\n'' ''<!doctype html><meta charset="utf-8"><title>Not built yet</title><p>This stage shows a placeholder. Its setup "api" does not build the part yet: write its build there and deploy again.</p>'' > .zcp/stage-placeholder/index.html'
+      deployFiles: .zcp/stage-placeholder/~
+      cache: true # Keep: without it Zerops deletes the build container after each build, which can cut off the whole project for seconds.
+    run:
+      base: ubuntu/nodejs@24
+      start: zsc noop --silent
+  - setup: orderspool
+    build:
+      base: ubuntu/nodejs@24
+    run:
+      base: ubuntu/nodejs@24
+      ports:
+        - port: 4001
+          httpSupport: true
+        - port: 4002
+          httpSupport: true
+        - port: 4003
+          httpSupport: true
+        - port: 4004
+          httpSupport: true
+        - port: 4005
+          httpSupport: true
+        - port: 4006
+          httpSupport: true
+        - port: 4007
+          httpSupport: true
+        - port: 4008
+          httpSupport: true
+        - port: 4009
+          httpSupport: true
+        - port: 4010
+          httpSupport: true
+      start: zcp-devsup run
+  - setup: orders
+    build:
+      base: ubuntu/nodejs@24
+      buildCommands:
+        - 'mkdir -p .zcp/stage-placeholder && printf ''%s\n'' ''<!doctype html><meta charset="utf-8"><title>Not built yet</title><p>This stage shows a placeholder. Its setup "orders" does not build the part yet: write its build there and deploy again.</p>'' > .zcp/stage-placeholder/index.html'
+      deployFiles: .zcp/stage-placeholder/~
+      cache: true # Keep: without it Zerops deletes the build container after each build, which can cut off the whole project for seconds.
+    run:
+      base: ubuntu/nodejs@24
+      start: zsc noop --silent
