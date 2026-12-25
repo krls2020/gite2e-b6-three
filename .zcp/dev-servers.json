@@ -1,5 +1,9 @@
 {
   "version": 1,
   "previewPortBase": 4000,
-  "servers": []
+  "servers": [
+    {"name": "web", "service": "webpool", "port": 3000, "command": "PORT=3000 node server.js", "cwd": "web", "watch": {"paths": ["web"]}},
+    {"name": "api", "service": "apipool", "port": 3001, "command": "PORT=3001 node server.js", "cwd": "api", "watch": {"paths": ["api"]}},
+    {"name": "orders", "service": "orderspool", "port": 3002, "command": "PORT=3002 node server.js", "cwd": "orders", "watch": {"paths": ["orders"]}}
+  ]
 }
